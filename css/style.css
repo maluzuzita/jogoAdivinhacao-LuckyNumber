@@ -1,0 +1,596 @@
+:root {
+  --fundo-padrao: #ffffff;
+  --botao-padrao: #eea7cd;
+  --botao-padrao-hover: #e68ebd;
+  --botao-dificuldade-facil: #b4f3f4;
+  --botao-dificuldade-facil-hover: #98e6e8;
+  --botao-dificuldade-medio: #d2ccfc;
+  --botao-dificuldade-medio-hover: #c1b8f8;
+  --botao-dificuldade-dificil: #f7c5a6;
+  --botao-dificuldade-dificil-hover: #e6a882;
+  --fundo-secundario: #f1f1f1;
+  --cor-clover: #a2bb5b;
+  --fonte: #4f5766;
+}
+
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-image: url("../img/fundo_site.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  min-height: 100vh;
+  font-family:
+    "Trebuchet MS", "Lucida Sans Unicode", "Lucida Grande", "Lucida Sans",
+    Arial, sans-serif;
+  color: var(--fonte);
+}
+
+#mensagem-clover {
+  margin-top: -3vh;
+  font-size: 1.2vw;
+}
+
+.container-divisao {
+  display: flex;
+  height: 100vh;
+}
+
+.tituloGame {
+  width: 15.5vw;
+  height: auto;
+  margin-bottom: 2vh;
+}
+
+.sidebar-titulo {
+  margin-bottom: 2.5vh;
+  font-size: 2vw;
+}
+
+.sidebar-CTA {
+  line-height: 2.5vh;
+  font-size: 1.2vw;
+  margin-top: 5.5vh;
+  margin-bottom: 1.2vh;
+}
+
+aside.sidebar {
+  background-color: var(--fundo-padrao);
+  padding: 2vw 4vw;
+  border-right: 0.1vw solid var(--fonte);
+  width: 23%;
+}
+
+.sidebar-texto {
+  font-size: 1.1vw;
+  margin-bottom: 1.5vh;
+}
+
+.jogo-principal {
+  background-color: var(--fundo-padrao);
+  padding: 1.2vw;
+  margin-left: 6vw;
+  margin-top: 18vh;
+  margin-bottom: 14vh;
+  width: 65%;
+  border: 0.1vw solid var(--fonte);
+}
+
+.CTA_jogo {
+  width: 56.5vw;
+  height: auto;
+  position: absolute;
+  right: 15vw;
+  top: 2vh;
+}
+
+.container-centralizacao-jogo {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+h3 {
+  margin-top: 3vh;
+  margin-bottom: 2vh;
+  font-size: 1.7vw;
+}
+
+.historico-tentativas {
+  font-size: 1.2vw;
+  margin-bottom: 1.5vh;
+}
+
+.feclidade-clover {
+  font-size: 1.5vw;
+  margin-bottom: 4vh;
+}
+
+.btn-padrao {
+  background-color: var(--botao-padrao);
+  padding: 2.5vh 4.5vw;
+  border: none;
+  border-radius: 1.2vw;
+  font-size: 1vw;
+  font-weight: bold;
+  color: var(--fundo-padrao);
+  transition: 0.3s ease;
+}
+
+.btn-padrao:hover {
+  background-color: var(--botao-padrao-hover);
+  transition: 0.3s ease;
+}
+
+.btn-reset {
+  background-color: var(--botao-padrao);
+  padding: 2vh 4.2vw;
+  border: none;
+  font-size: 1vw;
+  border-radius: 1.2vw;
+  font-weight: bold;
+  color: var(--fundo-padrao);
+  transition: 0.3s ease;
+  margin-top: 1vh;
+}
+
+.btn-reset:hover {
+  background-color: var(--botao-padrao-hover);
+  transition: 0.3s ease;
+  transform: scale(1.05);
+}
+
+.btn-chutar {
+  background-color: var(--botao-padrao);
+  padding: 1.5vh 3.5vw;
+  border: none;
+  border-radius: 0.7vw;
+  font-size: 1vw;
+  font-weight: bold;
+  color: var(--fundo-padrao);
+  transition: 0.3s ease;
+}
+
+.btn-chutar:hover {
+  background-color: var(--botao-padrao-hover);
+  transition: 0.3s ease;
+  transform: scale(1.025);
+}
+
+.reset {
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  right: 2vw;
+  top: 4vh;
+}
+
+.reset p {
+  font-size: 1.2vw;
+}
+
+.chamada_dificuldade {
+  width: 45vw;
+  height: auto;
+}
+
+.btn-dificuldade-facil {
+  background-color: var(--botao-dificuldade-facil);
+  padding: 3vh 3.5vw;
+  font-weight: bold;
+  border: 0.2vw solid var(--fonte);
+  border-radius: 1.2vw;
+  color: var(--fonte);
+  font-size: 1.5vw;
+  transition: 0.3s ease;
+  margin-left: 1vw;
+}
+
+.btn-dificuldade-facil:hover {
+  background-color: var(--botao-dificuldade-facil-hover);
+  transition: 0.3s ease;
+  transform: scale(1.05);
+}
+
+.btn-dificuldade-medio {
+  background-color: var(--botao-dificuldade-medio);
+  padding: 3vh 3.5vw;
+  font-weight: bold;
+  border: 0.2vw solid var(--fonte);
+  border-radius: 1.2vw;
+  color: var(--fonte);
+  font-size: 1.5vw;
+  transition: 0.3s ease;
+  margin-left: 1vw;
+}
+
+.btn-dificuldade-medio:hover {
+  background-color: var(--botao-dificuldade-medio-hover);
+  transition: 0.3s ease;
+  transform: scale(1.05);
+}
+
+.btn-dificuldade-dificil {
+  background-color: var(--botao-dificuldade-dificil);
+  padding: 3vh 3.5vw;
+  font-weight: bold;
+  border: 0.2vw solid var(--fonte);
+  border-radius: 1.2vw;
+  color: var(--fonte);
+  font-size: 1.5vw;
+  transition: 0.3s ease;
+  margin-left: 1vw;
+}
+
+.btn-dificuldade-dificil:hover {
+  background-color: var(--botao-dificuldade-dificil-hover);
+  transition: 0.3s ease;
+  transform: scale(1.05);
+}
+
+.btn-dificuldade-ativa {
+  box-shadow: 0 0 0 0.3vw rgba(0, 0, 0, 0.12);
+  transform: scale(1.05);
+  border-color: #4f5766;
+}
+
+.botao-dificuldade button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+input {
+  background-color: var(--fundo-secundario);
+  border-radius: 1.5vw;
+  border: 0.1vw solid var(--fonte);
+  height: 5vh;
+  margin-bottom: 2vh;
+  width: 20vw;
+}
+
+input:focus {
+  outline: none;
+}
+
+@keyframes pulo {
+  0% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+.clover-pulo {
+  animation: pulo 0.3s ease;
+}
+
+/* Media Queries para Responsividade ----------------------- */
+@media (max-width: 768px) {
+  /* Mobile */
+  .container-divisao {
+    flex-direction: column;
+    height: auto;
+  }
+
+  #mensagem-clover {
+    font-size: 3.5vw;
+  }
+
+  #texto-reset {
+    font-size: 3vw;
+    margin-top: 8vh;
+  }
+
+  aside.sidebar {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    padding: 1rem;
+    border-right: none;
+    border-bottom: 0.1rem solid var(--fonte);
+  }
+
+  .tituloGame {
+    width: 65vw;
+    height: auto;
+  }
+
+  .sidebar-titulo {
+    font-size: 5vw;
+    align-items: start;
+  }
+
+  .sidebar-texto {
+    align-items: start;
+    font-size: 4vw;
+  }
+
+  .sidebar-CTA {
+    font-size: 4vw;
+    margin-bottom: 3.5vh;
+    margin-top: 13vh;
+  }
+
+  .jogo-principal {
+    width: 100%;
+    margin: 1rem 0;
+    padding: 10vh 0;
+  }
+
+  .CTA_jogo {
+    display: none; /* Escondi em mobile para economizar espaço */
+  }
+
+  .chamada_dificuldade {
+    width: 90vw;
+  }
+
+  .botao-dificuldade {
+    display: flex;
+    flex-direction: row;
+    gap: 1rem;
+  }
+
+  .btn-dificuldade-facil,
+  .btn-dificuldade-medio,
+  .btn-dificuldade-dificil {
+    padding: 1.3vh 5vw;
+    font-size: 4vw;
+    width: 100%;
+  }
+
+  h3 {
+    font-size: 5vw;
+    margin-top: 6vh;
+    margin-bottom: 2.5vh;
+  }
+
+  input {
+    width: 60vw;
+    font-size: 4vw;
+    margin-bottom: 6vh;
+  }
+
+  .historico-tentativas {
+    font-size: 3.5vw;
+  }
+
+  .feclidade-clover {
+    font-size: 5vw;
+  }
+
+  .container-clover {
+    position: static;
+    width: 100%;
+    margin: 2rem 0;
+    padding: 1.5rem;
+    border-radius: 1rem;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    background-color: var(--fundo-secundario);
+    border: 0.1vw solid var(--fonte);
+  }
+
+  .divisao-clover {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .conteudo-clover {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    position: static;
+    bottom: auto;
+  }
+
+  .clover-personagem {
+    width: 40vw;
+    height: auto;
+    margin-bottom: 1rem;
+    position: static;
+    top: auto;
+    left: auto;
+  }
+
+  .textos-clover {
+    margin-left: 0;
+    text-align: center;
+    width: 100%;
+  }
+
+  .reset {
+    text-align: center;
+    position: static;
+    width: 100%;
+  }
+
+  .btn-padrao,
+  .btn-reset,
+  .btn-chutar {
+    padding: 2vh 6vw;
+    font-size: 4vw;
+    border-radius: 1rem;
+  }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+  /* Tablet */
+  .container-clover {
+    position: absolute;
+    margin-left: 2vw;
+    width: 90%;
+    max-width: 800px;
+    padding: 1.5rem;
+    border-radius: 1rem;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    background-color: var(--fundo-secundario);
+    border: 0.1vw solid var(--fonte);
+  }
+
+  .divisao-clover {
+    display: flex;
+    flex-direction: row;
+  }
+
+  .conteudo-clover {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    position: absolute;
+    top: 5vh;
+    right: 2vw;
+  }
+
+  .clover-personagem {
+    width: 28vw;
+    max-width: 180px;
+    min-width: 120px;
+    position: absolute;
+    top: -7vh;
+  }
+
+  .textos-clover {
+    width: 45%;
+    position: absolute;
+    right: 9vw;
+  }
+
+  .reset {
+    text-align: center;
+    position: absolute;
+    margin-top: 1vh;
+    width: auto;
+  }
+
+  .tituloGame {
+    width: 15vw;
+  }
+
+  .sidebar-titulo {
+    font-size: 2.5vw;
+  }
+
+  .sidebar-CTA {
+    margin-bottom: 2vh;
+    font-size: 1.5vw;
+  }
+
+  .sidebar-texto {
+    font-size: 1.2vw;
+  }
+
+  .jogo-principal {
+    width: 80%;
+    margin-left: 3.5vw;
+  }
+
+  .CTA_jogo {
+    width: 70vw;
+    right: 4.5vw;
+    top: 3vh;
+  }
+
+  .chamada_dificuldade {
+    width: 50vw;
+  }
+
+  .btn-dificuldade-facil,
+  .btn-dificuldade-medio,
+  .btn-dificuldade-dificil {
+    padding: 2vh 4vw;
+    font-size: 2vw;
+  }
+
+  h3 {
+    font-size: 2vw;
+    margin-top: 5vh;
+  }
+
+  input {
+    width: 25.5vw;
+  }
+
+  .historico-tentativas {
+    font-size: 1.5vw;
+  }
+
+  .feclidade-clover {
+    font-size: 2.5vw;
+  }
+
+  .btn-padrao,
+  .btn-reset,
+  .btn-chutar {
+    font-size: 1.2vw;
+  }
+}
+
+@media (min-width: 769px) {
+  /* Desktop */
+
+  .container-clover {
+    position: absolute;
+    width: 60%;
+    height: 20vh;
+    left: 31.25vw;
+    top: 75vh;
+    max-width: 800px;
+    padding: 1.5rem;
+    border-radius: 1rem;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    background-color: var(--fundo-secundario);
+    border: 0.1vw solid var(--fonte);
+  }
+
+  .divisao-clover {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .conteudo-clover {
+    display: flex;
+    flex-direction: row;
+  }
+
+  .clover-personagem {
+    width: 15.5vw;
+    position: absolute;
+    bottom: -5vh;
+    left: -2vw;
+    height: auto;
+  }
+
+  .textos-clover {
+    margin-left: 12vw;
+    width: 51%;
+    position: absolute;
+    right: 15vw;
+  }
+
+  .feclidade-clover {
+    font-size: 1.7vw;
+  }
+
+  .reset {
+    position: absolute;
+    right: 2vw;
+    top: 4vh;
+  }
+}
