@@ -253,6 +253,8 @@ input {
   height: 5vh;
   margin-bottom: 2vh;
   width: 20vw;
+  font-size: 1vw;
+  padding: 0.5vw;
 }
 
 input:focus {
@@ -284,43 +286,46 @@ input:focus {
   }
 
   #mensagem-clover {
-    font-size: 3.5vw;
+    font-size: 0.8rem;
   }
 
   #texto-reset {
-    font-size: 3vw;
-    margin-top: 8vh;
+    font-size: 1rem;
+    margin-top: 4vh;
   }
 
   aside.sidebar {
     display: flex;
     flex-direction: column;
-    align-items: center;
+    justify-content: center;
     width: 100%;
     padding: 1rem;
+    align-items: center;
     border-right: none;
     border-bottom: 0.1rem solid var(--fonte);
   }
 
   .tituloGame {
-    width: 65vw;
+    width: 40vw;
+    max-width: 65vw;
     height: auto;
   }
 
   .sidebar-titulo {
-    font-size: 5vw;
+    font-size: 1.2rem;
     align-items: start;
   }
-
+  
   .sidebar-texto {
     align-items: start;
-    font-size: 4vw;
+    font-size: 0.75rem;
   }
-
+  
   .sidebar-CTA {
-    font-size: 4vw;
+    line-height: 1.2rem;
+    font-size: 1.2rem;
     margin-bottom: 3.5vh;
-    margin-top: 13vh;
+    margin-top: 8vh;
   }
 
   .jogo-principal {
@@ -352,23 +357,26 @@ input:focus {
   }
 
   h3 {
-    font-size: 5vw;
-    margin-top: 6vh;
+    font-size: 1.2rem;
+    margin-top: 10vh;
     margin-bottom: 2.5vh;
   }
 
   input {
     width: 60vw;
-    font-size: 4vw;
+    font-size: 0.7rem;
+    padding: 0.7vw;
+    border-radius: 1rem;
     margin-bottom: 6vh;
   }
 
   .historico-tentativas {
-    font-size: 3.5vw;
+    font-size: 0.7rem;
+    margin-bottom: 3vh;
   }
 
   .feclidade-clover {
-    font-size: 5vw;
+    font-size: 1.2rem;
   }
 
   .container-clover {
@@ -479,7 +487,7 @@ input:focus {
   }
 
   .tituloGame {
-    width: 15vw;
+    width: 15.5vw;
   }
 
   .sidebar-titulo {
@@ -524,6 +532,8 @@ input:focus {
 
   input {
     width: 25.5vw;
+    font-size: 1vw;
+    padding: 0.5vw;
   }
 
   .historico-tentativas {
@@ -544,17 +554,63 @@ input:focus {
 @media (min-width: 769px) {
   /* Desktop */
 
+  .tituloGame {
+    max-width: 15.5vw;
+    height: auto;
+    margin-bottom: 2vh;
+  }
+
   .container-clover {
     position: absolute;
-    width: 60%;
+    width: 60.5vw;
     height: 20vh;
-    left: 31.25vw;
+    left: 29vw;
     top: 75vh;
-    max-width: 800px;
+    max-width: 800vw;
     padding: 1.5rem;
     border-radius: 1rem;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
     background-color: var(--fundo-secundario);
+    border: 0.1vw solid var(--fonte);
+  }
+
+  .sidebar-titulo {
+    margin-bottom: 2.5vh;
+    font-size: 2vw;
+  }
+
+  .sidebar-CTA {
+    line-height: 2.5vh;
+    font-size: 1.2vw;
+    margin-top: 5.5vh;
+    margin-bottom: 1.2vh;
+  }
+
+  aside.sidebar {
+    background-color: var(--fundo-padrao);
+    padding: 2vw 4vw;
+    border-right: 0.1vw solid var(--fonte);
+    width: 23%;
+  }
+
+  .sidebar-texto {
+    font-size: 1vw;
+    margin-bottom: 1.5vh;
+  }
+
+  h3 {
+    margin-top: 3.5vh;
+    margin-bottom: 2vh;
+    font-size: 1.7vw;
+  }
+
+  .jogo-principal {
+    background-color: var(--fundo-padrao);
+    padding: 1.2vw;
+    margin-left: 4vw;
+    margin-top: 18vh;
+    margin-bottom: 14vh;
+    max-width: 68vw;
     border: 0.1vw solid var(--fonte);
   }
 
@@ -570,18 +626,19 @@ input:focus {
   }
 
   .clover-personagem {
-    width: 15.5vw;
+    max-width: 15.5vw;
     position: absolute;
     bottom: -5vh;
-    left: -2vw;
+    left: -1vw;
+    top: -7vh;
     height: auto;
   }
 
   .textos-clover {
-    margin-left: 12vw;
-    width: 51%;
+    top: 3.5vh;
+    max-width: 30vw;
     position: absolute;
-    right: 15vw;
+    right: 14vw;
   }
 
   .feclidade-clover {
@@ -591,6 +648,77 @@ input:focus {
   .reset {
     position: absolute;
     right: 2vw;
-    top: 4vh;
+    top: 4.5vh;
+  }
+
+  .CTA_jogo {
+    max-width: 56.5vw;
+    height: auto;
+    position: absolute;
+    right: 17vw;
+    top: 2vh;
+  }
+
+  input,
+  placeholder {
+    font-size: 1vw;
+    padding: 0.5vw;
+  }
+}
+
+@media (width: 880px) {
+  .CTA_jogo {
+    max-width: 56.5vw;
+    height: auto;
+    position: absolute;
+    right: 17vw;
+    top: 2vh;
+  }
+
+  .btn-padrao {
+    background-color: var(--botao-padrao);
+    padding: 2.5vh 4.6vw;
+    border: none;
+    border-radius: 1.2vw;
+    font-size: 1vw;
+    font-weight: bold;
+    color: var(--fundo-padrao);
+    transition: 0.3s ease;
+  }
+
+  .divisao-clover {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .conteudo-clover {
+    display: flex;
+    flex-direction: row;
+  }
+
+  .clover-personagem {
+    max-width: 15.5vw;
+    position: absolute;
+    left: 1.5vw;
+    top: -12vh;
+    height: auto;
+  }
+
+  .textos-clover {
+    top: -0.5vh;
+    max-width: 30vw;
+    position: absolute;
+    right: 15.5vw;
+  }
+
+  .feclidade-clover {
+    font-size: 1.7vw;
+  }
+
+  .reset {
+    position: absolute;
+    right: 2vw;
+    top: 3vh;
   }
 }
