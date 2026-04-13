@@ -635,10 +635,10 @@ input:focus {
   }
 
   .textos-clover {
-    top: 3.5vh;
-    max-width: 30vw;
+    top: 4vh;
+    max-width: 26vw;
     position: absolute;
-    right: 14vw;
+    right: 18vw;
   }
 
   .feclidade-clover {
