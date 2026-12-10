@@ -1,72 +1,187 @@
-<!DOCTYPE html>
+<!doctype html>
 <html>
-
-<head>
-    <meta charset='utf-8'>
-    <meta http-equiv='X-UA-Compatible' content='IE=edge'>
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <title>Lucky Number</title>
-    <meta name='viewport' content='width=device-width, initial-scale=1'>
-    <link rel='stylesheet' type='text/css' media='screen' href='./css/style.css'>
-    <link rel="icon" type="image/png" href="./img/favicon.png">
-</head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link
+      rel="stylesheet"
+      type="text/css"
+      media="screen"
+      href="./css/style.css"
+    />
+    <link rel="icon" type="image/png" href="./img/favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+      rel="stylesheet"
+    />
+  </head>
 
-<body>
-    <div class="container-divisao"> <!-- Divisão de tela -->
-        <aside class="sidebar"> <!-- Sidebar com tutorial do jogo -->
-            <h1><img class="tituloGame" src="./img/tituloGame.png" alt=""></h1>
-            <h2 class="sidebar-titulo">Como jogar:</h2>
-            <p class="sidebar-texto">Um número secreto entre 1 e 100 foi escolhido só para você! 💝</p>
-            <p class="sidebar-texto">Agora é a sua vez de tentar adivinhar! Digite um número e veja o que acontece...
+  <body>
+    <header class="mobile-header">
+      <img class="mobile-logo" src="./img/tituloGame.png" alt="Lucky Number" />
+      <button
+        id="btn-abrir-tutorial"
+        class="btn-ajuda"
+        type="button"
+        aria-label="Como jogar?"
+        aria-haspopup="dialog"
+      >
+        ?
+      </button>
+    </header>
+
+    <div class="container-divisao">
+      <!-- Divisão de tela -->
+      <dialog
+        id="tutorial-modal"
+        class="sidebar"
+        open
+        aria-labelledby="tutorial-titulo"
+      >
+        <!-- Sidebar com tutorial do jogo -->
+        <button
+          id="btn-fechar-tutorial"
+          class="tutorial-close"
+          type="button"
+          aria-label="Fechar instruções"
+        >
+          ×
+        </button>
+        <h1><img class="tituloGame" src="./img/tituloGame.png" alt="" /></h1>
+        <h2 id="tutorial-titulo" class="sidebar-titulo">Como jogar:</h2>
+        <p class="sidebar-texto">
+          Um número secreto entre 1 e 100 foi escolhido só para você!
+        </p>
+        <p class="sidebar-texto">
+          Agora é a sua vez de tentar adivinhar! Digite um número e veja o que
+          acontece...
+        </p>
+        <p class="sidebar-texto">
+          A cada tentativa, você vai receber uma ajudinha:
+        </p>
+        <p class="sidebar-texto">
+          💡Se o número secreto for maior, o Clover te avisa.
+        </p>
+        <p class="sidebar-texto">💡Se for menor... também!</p>
+        <p class="sidebar-texto">
+          Vá ajustando seus palpites até chegar na resposta certa 🎯
+        </p>
+        <h2 class="sidebar-CTA">Será que você consegue descobrir o número?</h2>
+        <button id="btn-iniciar" class="btn-padrao" title="Iniciar o jogo?">
+          Eu consigo!
+        </button>
+      </dialog>
+      <!-- Sidebar com tutorial do jogo -->
+
+      <!-- Lado do jogo -->
+      <div class="CTA_jogo">
+        <h2 class="CTA_jogo-titulo">CLOVER ESTÁ TORCENDO POR VOCÊ!</h2>
+        <p class="CTA_jogo-subtitulo">
+          Mas atenção... são apenas 5 chances ― não deixe o Clover desapontado
+          :(
+        </p>
+      </div>
+      <div class="jogo-principal">
+        <!-- Container do jogo principal -->
+        <div class="container-jogo">
+          <div class="container-centralizacao-jogo">
+            <p class="chamada_dificuldade">Escolha uma dificuldade:</p>
+            <div class="botao-dificuldade">
+              <button
+                id="btn-facil"
+                class="btn-dificuldade-facil"
+                title="Adivinhar um número entre 1 e 100?"
+              >
+                Fácil
+              </button>
+              <button
+                id="btn-medio"
+                class="btn-dificuldade-medio"
+                title="Adivinhar um número entre 1 e 200?"
+              >
+                Médio
+              </button>
+              <button
+                id="btn-dificil"
+                class="btn-dificuldade-dificil"
+                title="Adivinhar um número entre 1 e 500?"
+              >
+                Difícil
+              </button>
+            </div>
+
+            <h3>Adivinhe o número...</h3>
+            <input
+              id="numero-input"
+              type="number"
+              min="1"
+              placeholder="Digite seu palpite"
+              disabled
+            />
+            <p class="historico-tentativas">
+              <strong>Histórico de tentativas:</strong>
+              <span id="tentativas"></span>
             </p>
-            <p class="sidebar-texto">A cada tentativa, você vai receber uma ajudinha:</p>
-            <p class="sidebar-texto">💡Se o número secreto for maior, o Clover te avisa.</p>
-            <p class="sidebar-texto">💡Se for menor... também!</p>
-            <p class="sidebar-texto">Vá ajustando seus palpites até chegar na resposta certa 🎯</p>
-            <h2 class="sidebar-CTA">Será que você consegue descobrir o número?</h2>
-            <button id="btn-iniciar" class="btn-padrao" title="Iniciar o jogo?">Eu consigo!</button>
-        </aside> <!-- Sidebar com tutorial do jogo -->
-
-        <!-- Lado do jogo -->
-        <img class="CTA_jogo" src="./img/CTA_jogo.png" alt="">
-        <div class="jogo-principal"> <!-- Container do jogo principal -->
-            <div class="container-jogo">
-                <div class="container-centralizacao-jogo">
-                    <img class="chamada_dificuldade" src="./img/chamada_dificuldade.png" alt="">
-                    <div class="botao-dificuldade">
-                        <button id="btn-facil" class="btn-dificuldade-facil" title="Adivinhar um número entre 1 e 100?">Fácil</button>
-                        <button id="btn-medio" class="btn-dificuldade-medio" title="Adivinhar um número entre 1 e 200?">Médio</button>
-                        <button id="btn-dificil" class="btn-dificuldade-dificil" title="Adivinhar um número entre 1 e 500?">Difícil</button>
-                    </div>
-
-                    <h3>Adivinhe o número...</h3>
-                    <input id="numero-input" type="number" min="1" placeholder="Digite seu palpite">
-                    <p class="historico-tentativas">Histórico de tentativas: <span id="tentativas"></span></p>
-                    <button id="btn-chutar" class="btn-chutar">Chutar!!!</button>
-                </div>
-            </div>
-        </div> <!-- Container do jogo principal -->
-    </div> <!-- Divisão de tela -->
-
-    <div class="container-clover"> <!-- Container do personagem com as mensagens -->
-        <div class="divisao-clover">
-            <div class="conteudo-clover">
-                <img id="clover-img" class="clover-personagem" src="./img/Clover-feliz.png" alt="Clover feliz">
-                <div class="textos-clover">
-                    <h2 class="feclidade-clover">Felicidade de Clover: <span id="pontuacao"></span></h2>
-                    <p id="mensagem-clover"></p>
-                </div>
-            </div>
-
-            <div class="reset">
-                <p id="texto-reset">Deseja resetar o jogo?</p>
-                <button class="btn-reset" title="Reiniciar Jogo">Sim 😣</button>
-            </div>
+            <button id="btn-chutar" class="btn-chutar" disabled>
+              Chutar!!!
+            </button>
+          </div>
         </div>
-    </div> <!-- Container do personagem com as mensagens -->
+      </div>
+      <!-- Container do jogo principal -->
+    </div>
+    <!-- Divisão de tela -->
+
+    <div class="container-clover">
+      <!-- Container do personagem com as mensagens -->
+      <div class="divisao-clover">
+        <div class="conteudo-clover">
+          <img
+            id="clover-img"
+            class="clover-personagem"
+            src="./img/Clover-feliz.png"
+            alt="Clover feliz"
+          />
+          <div class="textos-clover">
+            <h2 class="feclidade-clover">
+              Felicidade de Clover: <span id="pontuacao"></span>
+            </h2>
+            <p id="mensagem-clover"></p>
+          </div>
+        </div>
+
+        <div class="reset">
+          <p id="texto-reset">Deseja resetar o jogo?</p>
+          <button class="btn-reset" title="Reiniciar Jogo" disabled>
+            Sim 😣
+          </button>
+        </div>
+      </div>
+    </div>
+    <!-- Container do personagem com as mensagens -->
     <!-- Lado do jogo -->
 
+    <dialog
+      id="modal-resultado"
+      class="modal-resultado"
+      aria-labelledby="modal-resultado-titulo"
+      aria-describedby="modal-resultado-mensagem"
+    >
+      <h2 id="modal-resultado-titulo"></h2>
+      <p id="modal-resultado-mensagem"></p>
+      <button id="btn-modal-ok" class="btn-padrao" type="button" autofocus>
+        OK
+      </button>
+    </dialog>
 
-    <script src='./js/script.js'></script>
-</body>
-
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"
+    ></script>
+    <script defer src="./js/script.js"></script>
+  </body>
 </html>
