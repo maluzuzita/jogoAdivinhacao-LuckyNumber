@@ -30,6 +30,7 @@ body {
     "Trebuchet MS", "Lucida Sans Unicode", "Lucida Grande", "Lucida Sans",
     Arial, sans-serif;
   color: var(--fonte);
+  overflow-y: hidden;
 }
 
 #mensagem-clover {
@@ -51,13 +52,15 @@ body {
 .sidebar-titulo {
   margin-bottom: 2.5vh;
   font-size: 2vw;
+  font-family: poppins, Arial, Helvetica, sans-serif;
 }
 
 .sidebar-CTA {
   line-height: 2.5vh;
-  font-size: 1.2vw;
+  font-size: 1vw;
   margin-top: 5.5vh;
-  margin-bottom: 1.2vh;
+  margin-bottom: 1.5vh;
+  font-family: poppins, Arial, Helvetica, sans-serif;
 }
 
 aside.sidebar {
@@ -83,11 +86,19 @@ aside.sidebar {
 }
 
 .CTA_jogo {
-  width: 56.5vw;
-  height: auto;
-  position: absolute;
-  right: 15vw;
-  top: 2vh;
+  margin-top: 0.5vw;
+  margin-right: 1.5vw;
+}
+
+.CTA_jogo-titulo {
+  font-family: poppins, Arial, Helvetica, sans-serif;
+  font-weight: bold;
+  font-size: 3vw;
+  margin-bottom: -0.5vw;
+}
+
+.CTA_jogo-subtitulo {
+  font-size: 1.25vw;
 }
 
 .container-centralizacao-jogo {
@@ -95,6 +106,7 @@ aside.sidebar {
   justify-content: center;
   align-items: center;
   flex-direction: column;
+  margin-top: 2vh;
 }
 
 h3 {
@@ -111,6 +123,7 @@ h3 {
 .feclidade-clover {
   font-size: 1.5vw;
   margin-bottom: 4vh;
+  font-family: poppins, Arial, Helvetica, sans-serif;
 }
 
 .btn-padrao {
@@ -127,6 +140,7 @@ h3 {
 .btn-padrao:hover {
   background-color: var(--botao-padrao-hover);
   transition: 0.3s ease;
+  cursor: pointer;
 }
 
 .btn-reset {
@@ -145,6 +159,7 @@ h3 {
   background-color: var(--botao-padrao-hover);
   transition: 0.3s ease;
   transform: scale(1.05);
+  cursor: pointer;
 }
 
 .btn-chutar {
@@ -162,6 +177,7 @@ h3 {
   background-color: var(--botao-padrao-hover);
   transition: 0.3s ease;
   transform: scale(1.025);
+  cursor: pointer;
 }
 
 .reset {
@@ -177,8 +193,10 @@ h3 {
 }
 
 .chamada_dificuldade {
-  width: 45vw;
-  height: auto;
+  font-family: poppins, Arial, Helvetica, sans-serif;
+  font-weight: bold;
+  font-size: 2.5vw;
+  margin-bottom: 0.5vw;
 }
 
 .btn-dificuldade-facil {
@@ -197,6 +215,7 @@ h3 {
   background-color: var(--botao-dificuldade-facil-hover);
   transition: 0.3s ease;
   transform: scale(1.05);
+  cursor: pointer;
 }
 
 .btn-dificuldade-medio {
@@ -215,6 +234,7 @@ h3 {
   background-color: var(--botao-dificuldade-medio-hover);
   transition: 0.3s ease;
   transform: scale(1.05);
+  cursor: pointer;
 }
 
 .btn-dificuldade-dificil {
@@ -233,6 +253,7 @@ h3 {
   background-color: var(--botao-dificuldade-dificil-hover);
   transition: 0.3s ease;
   transform: scale(1.05);
+  cursor: pointer;
 }
 
 .btn-dificuldade-ativa {
@@ -332,10 +353,6 @@ input:focus {
     width: 100%;
     margin: 1rem 0;
     padding: 10vh 0;
-  }
-
-  .CTA_jogo {
-    display: none; /* Escondi em mobile para economizar espaço */
   }
 
   .chamada_dificuldade {
@@ -601,6 +618,7 @@ input:focus {
   h3 {
     margin-top: 3.5vh;
     margin-bottom: 2vh;
+    font-family: poppins, Arial, Helvetica, sans-serif;
     font-size: 1.7vw;
   }
 
