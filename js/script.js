@@ -12,6 +12,10 @@ const cloverImg = document.querySelector('#clover-img');
 const mensagemClover = document.querySelector('#mensagem-clover');
 const tentativasSpan = document.querySelector('#tentativas');
 const pontuacaoSpan = document.querySelector('#pontuacao');
+const modalResultado = document.querySelector('#modal-resultado');
+const modalResultadoTitulo = document.querySelector('#modal-resultado-titulo');
+const modalResultadoMensagem = document.querySelector('#modal-resultado-mensagem');
+const btnModalOk = document.querySelector('#btn-modal-ok');
 
 // VARIÁVEIS GLOBAIS DO JOGO --------------------
 let numeroSecreto = 0;        // Número que o jogador deve adivinhar
@@ -21,6 +25,9 @@ let tentativasRestantes = maxTentativas;
 let historico = [];           // Array com os chutes do jogador
 let jogoAtivo = false;        // Flag para controlar se o jogo está rodando
 let pontuacao = 100;          // Pontuação do jogador (também representa a felicidade do Clover)
+let animacaoDificuldadesAtiva = false;
+let resultadoPendente = null;
+let idAnimacaoClover = 0;
 
 // MENSAGENS PERSONALIZADAS --------------------
 // Mensagens de erro baseadas no estado emocional do Clover e tipo de erro
@@ -83,6 +90,14 @@ function gerarNumeroAleatorio(max) {
   return Math.floor(Math.random() * max) + 1;
 }
 
+// Deixa dar submit em um chute por meio do Enter
+inputNumero.addEventListener('keydown', (evento) => {
+  if (evento.key === 'Enter' && !btnChutar.disabled) {
+    evento.preventDefault();
+    btnChutar.click();
+  }
+});
+
 // Retorna o estado emocional do Clover baseado na pontuação (para ajudar na troca de imagens e nas mensagens)
 function getEstadoClover() {
   if (pontuacao >= 80) return 'feliz';
@@ -90,17 +105,92 @@ function getEstadoClover() {
   return 'triste';
 }
 
-// Faz o elemento pular duas vezes com animação (Apenas quando você ganha o jogo)
-function puloMultiplo(elemento, vezes, callback) {
+// Faz o elemento pular várias vezes e ignora animações canceladas por uma nova partida
+function puloMultiplo(elemento, vezes, callback, idAnimacao = idAnimacaoClover) {
+  if (idAnimacao !== idAnimacaoClover) return;
+
   if (vezes <= 0) {
     if (callback) callback();
     return;
   }
+
   elemento.classList.add('clover-pulo');
   setTimeout(() => {
+    if (idAnimacao !== idAnimacaoClover) return;
+
     elemento.classList.remove('clover-pulo');
-    setTimeout(() => puloMultiplo(elemento, vezes - 1, callback), 100); // 100ms delay entre pulos
+    if (vezes === 1) {
+      if (callback) callback();
+      return;
+    }
+
+    setTimeout(() => {
+      puloMultiplo(elemento, vezes - 1, callback, idAnimacao);
+    }, 100);
   }, 300);
+}
+
+function cancelarAnimacaoClover() {
+  idAnimacaoClover += 1;
+  cloverImg.classList.remove('clover-pulo');
+}
+
+function iniciarMicrointeracao(resultado) {
+  const idAnimacao = ++idAnimacaoClover;
+
+  setTimeout(() => {
+    if (idAnimacao !== idAnimacaoClover) return;
+
+    if (resultado === 'acertou') {
+      puloMultiplo(cloverImg, 3, () => {
+        const limites = cloverImg.getBoundingClientRect();
+        const origem = {
+          x: (limites.left + limites.width / 2) / window.innerWidth,
+          y: (limites.top + limites.height / 2) / window.innerHeight
+        };
+        const movimentoReduzido = window.matchMedia(
+          '(prefers-reduced-motion: reduce)'
+        ).matches;
+
+        if (typeof window.confetti !== 'function') {
+          throw new Error('A biblioteca canvas-confetti não foi carregada.');
+        }
+
+        window.confetti({
+          particleCount: movimentoReduzido ? 48 : 120,
+          spread: movimentoReduzido ? 60 : 75,
+          startVelocity: movimentoReduzido ? 24 : 35,
+          ticks: movimentoReduzido ? 120 : 200,
+          origin: origem,
+        });
+      }, idAnimacao);
+      return;
+    }
+
+    puloMultiplo(cloverImg, 2, () => {
+      if (idAnimacao !== idAnimacaoClover) return;
+
+      cloverImg.src = './img/Clover-feliz.png';
+      cloverImg.alt = 'Clover feliz';
+    }, idAnimacao);
+  }, 1500);
+}
+
+function abrirModalResultado(resultado) {
+  resultadoPendente = resultado;
+
+  if (resultado === 'acertou') {
+    modalResultadoTitulo.textContent = 'Parabéns! Você conseguiu! 🎉';
+    modalResultadoMensagem.textContent =
+      'Clover sabia que poderia contar com você 💚 Que tal tentar uma dificuldade mais alta?';
+  } else {
+    modalResultadoTitulo.textContent = 'Fim de jogo';
+    modalResultadoMensagem.textContent =
+      'Não desanime! Escolha uma dificuldade e tente novamente para deixar Clover feliz 🍀';
+  }
+
+  modalResultado.showModal();
+  btnModalOk.focus();
 }
 
 // FUNÇÕES DE ATUALIZAÇÃO DA INTERFACE --------------------
@@ -118,6 +208,7 @@ function atualizarPontuacao() {
 function atualizarEstadoClover() {
   if (!jogoAtivo) {
     cloverImg.src = './img/Clover-feliz.png';
+    cloverImg.alt = 'Clover feliz';
     return;
   }
 
@@ -133,6 +224,7 @@ function atualizarEstadoClover() {
 
   if (cloverImg.src !== novaImagem) {
     cloverImg.src = novaImagem;
+    cloverImg.alt = `Clover ${estado}`;
     cloverImg.classList.add('clover-pulo');
     setTimeout(() => cloverImg.classList.remove('clover-pulo'), 300);
   }
@@ -156,6 +248,23 @@ function habilitarDificuldades() {
   });
 }
 
+// Anima cada dificuldade em sequência quando o jogador pede para começar
+async function animarDificuldades() {
+  if (animacaoDificuldadesAtiva) return;
+
+  animacaoDificuldadesAtiva = true;
+  btnIniciar.disabled = true;
+
+  for (const botao of btnDificuldades) {
+    botao.classList.add('dificuldade-pulo');
+    await new Promise((resolve) => setTimeout(resolve, 500));
+    botao.classList.remove('dificuldade-pulo');
+  }
+
+  animacaoDificuldadesAtiva = false;
+  btnIniciar.disabled = jogoAtivo;
+}
+
 // FUNÇÕES PRINCIPAIS DO JOGO --------------------
 // Define a dificuldade e inicia o jogo
 function definirDificuldade(max) {
@@ -170,6 +279,7 @@ function iniciarJogo() {
     return;
   }
 
+  cancelarAnimacaoClover();
   numeroSecreto = gerarNumeroAleatorio(maxNumero);
   tentativasRestantes = maxTentativas;
   pontuacao = 100;
@@ -182,6 +292,7 @@ function iniciarJogo() {
   inputNumero.value = '';
   inputNumero.disabled = false;
   btnChutar.disabled = false;
+  btnReset.disabled = false;
   btnIniciar.disabled = true;
   inputNumero.focus();
 }
@@ -191,26 +302,23 @@ function terminarJogo(resultado) {
   jogoAtivo = false;
   inputNumero.disabled = true;
   btnChutar.disabled = true;
+  btnReset.disabled = true;
 
   if (resultado === 'acertou') {
     cloverImg.src = './img/Clover-feliz.png';
-    puloMultiplo(cloverImg, 3);
+    cloverImg.alt = 'Clover feliz';
     const msg = mensagensAcerto[Math.floor(Math.random() * mensagensAcerto.length)];
     mensagemClover.textContent = msg.replace('${numeroSecreto}', numeroSecreto).replace('${historico.length}', historico.length);
-    
-    alert("Parabéns! Clover sabia que poderia contar com você 💚 Que tal elevar o nível da brincadeira? Brinque novamente com Clover selecionando uma dificuldade mais alta 🍀🍀");
   } else if (resultado === 'perdeu') {
     cloverImg.src = './img/Clover-triste.png';
-    cloverImg.classList.add('clover-pulo');
-    setTimeout(() => cloverImg.classList.remove('clover-pulo'), 300);
+    cloverImg.alt = 'Clover triste';
     const msg = mensagensPerda[Math.floor(Math.random() * mensagensPerda.length)];
     mensagemClover.textContent = msg.replace('${numeroSecreto}', numeroSecreto);
-    
-    alert("Fim de jogo! Sinto muito pela perda (e a tristeza de Clover...); Você pode deixá-lo feliz brincando novamente! Selecione uma dificuldade e deixe Clover feliz 🍀🍀");
   }
 
   habilitarDificuldades();
-  btnIniciar.disabled = false;
+  btnIniciar.disabled = animacaoDificuldadesAtiva;
+  abrirModalResultado(resultado);
 }
 
 // Processa o chute do jogador
@@ -222,7 +330,12 @@ function verificarChute() {
 
   const chute = Number(inputNumero.value);
   if (!chute || chute < 1 || chute > maxNumero) {
-    mensagemClover.textContent = `Que comecem os jogos! Digite um número inteiro entre 1 e ${maxNumero} para Clover brincar com você 😄`;
+    mensagemClover.textContent = `Digite um número inteiro entre 1 e ${maxNumero} para Clover brincar com você. Abaixo ou acima disso não vale!`;
+    return;
+  }
+
+  if (historico.includes(chute)) {
+    mensagemClover.textContent = `Você já tentou o número ${chute}. Escolha outro para não desperdiçar uma chance 😉`;
     return;
   }
 
@@ -260,6 +373,7 @@ function verificarChute() {
 
 // Reseta o jogo para o estado inicial
 function resetarJogo() {
+  cancelarAnimacaoClover();
   numeroSecreto = 0;
   maxNumero = 0;
   tentativasRestantes = maxTentativas;
@@ -274,6 +388,7 @@ function resetarJogo() {
   inputNumero.value = '';
   inputNumero.disabled = true;
   btnChutar.disabled = true;
+  btnReset.disabled = true;
   btnIniciar.disabled = false;
 
   habilitarDificuldades();
@@ -299,12 +414,27 @@ btnDificil.addEventListener('click', () => {
 // Botões de controle do jogo
 btnChutar.addEventListener('click', verificarChute);
 btnReset.addEventListener('click', resetarJogo);
-btnIniciar.addEventListener('click', () => iniciarJogo());
+btnIniciar.addEventListener('click', () => {
+  animarDificuldades();
+  if (maxNumero === 0) iniciarJogo();
+});
+btnModalOk.addEventListener('click', () => modalResultado.close());
+modalResultado.addEventListener('cancel', (evento) => evento.preventDefault());
+modalResultado.addEventListener('close', () => {
+  const resultado = resultadoPendente;
+  resultadoPendente = null;
+
+  if (!resultado) return;
+
+  btnFacil.focus();
+  iniciarMicrointeracao(resultado);
+});
 
 // INICIALIZAÇÃO --------------------
 window.addEventListener('load', () => {
   inputNumero.disabled = true;
   btnChutar.disabled = true;
+  btnReset.disabled = true;
   atualizarHistorico();
   atualizarPontuacao();
   mensagemClover.textContent = 'Quer jogar com Clover? Escolha um modo de dificuldade para Clover e você se divertirem 🤗';

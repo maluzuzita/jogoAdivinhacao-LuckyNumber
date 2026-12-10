@@ -30,7 +30,6 @@ body {
     "Trebuchet MS", "Lucida Sans Unicode", "Lucida Grande", "Lucida Sans",
     Arial, sans-serif;
   color: var(--fonte);
-  overflow-y: hidden;
 }
 
 #mensagem-clover {
@@ -137,7 +136,7 @@ h3 {
   transition: 0.3s ease;
 }
 
-.btn-padrao:hover {
+.btn-padrao:hover:not(:disabled) {
   background-color: var(--botao-padrao-hover);
   transition: 0.3s ease;
   cursor: pointer;
@@ -155,7 +154,7 @@ h3 {
   margin-top: 1vh;
 }
 
-.btn-reset:hover {
+.btn-reset:hover:not(:disabled) {
   background-color: var(--botao-padrao-hover);
   transition: 0.3s ease;
   transform: scale(1.05);
@@ -173,7 +172,7 @@ h3 {
   transition: 0.3s ease;
 }
 
-.btn-chutar:hover {
+.btn-chutar:hover:not(:disabled) {
   background-color: var(--botao-padrao-hover);
   transition: 0.3s ease;
   transform: scale(1.025);
@@ -211,7 +210,7 @@ h3 {
   margin-left: 1vw;
 }
 
-.btn-dificuldade-facil:hover {
+.btn-dificuldade-facil:hover:not(:disabled) {
   background-color: var(--botao-dificuldade-facil-hover);
   transition: 0.3s ease;
   transform: scale(1.05);
@@ -230,7 +229,7 @@ h3 {
   margin-left: 1vw;
 }
 
-.btn-dificuldade-medio:hover {
+.btn-dificuldade-medio:hover:not(:disabled) {
   background-color: var(--botao-dificuldade-medio-hover);
   transition: 0.3s ease;
   transform: scale(1.05);
@@ -249,7 +248,7 @@ h3 {
   margin-left: 1vw;
 }
 
-.btn-dificuldade-dificil:hover {
+.btn-dificuldade-dificil:hover:not(:disabled) {
   background-color: var(--botao-dificuldade-dificil-hover);
   transition: 0.3s ease;
   transform: scale(1.05);
@@ -262,7 +261,8 @@ h3 {
   border-color: #4f5766;
 }
 
-.botao-dificuldade button:disabled {
+button:disabled,
+input:disabled {
   opacity: 0.5;
   cursor: not-allowed;
 }
@@ -294,8 +294,95 @@ input:focus {
   }
 }
 
+.dificuldade-pulo {
+  animation: pulo-dificuldade 0.75s ease;
+}
+
+@keyframes pulo-dificuldade {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
 .clover-pulo {
   animation: pulo 0.3s ease;
+}
+
+.modal-resultado {
+  width: min(90vw, 34rem);
+  max-width: calc(100vw - 2rem);
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  margin: auto;
+  border: 0.15rem solid var(--fonte);
+  border-radius: 1.2rem;
+  background-color: var(--fundo-padrao);
+  color: var(--fonte);
+  text-align: center;
+  box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.25);
+}
+
+.modal-resultado[open] {
+  animation: modal-entrada 0.25s ease-out;
+}
+
+.modal-resultado::backdrop {
+  background-color: rgba(79, 87, 102, 0.42);
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
+}
+
+.modal-resultado h2 {
+  margin-bottom: 1rem;
+  font-family: Poppins, Arial, Helvetica, sans-serif;
+  font-size: clamp(1.4rem, 3vw, 2rem);
+}
+
+.modal-resultado p {
+  margin-bottom: 1.5rem;
+  font-size: clamp(1rem, 1.5vw, 1.2rem);
+  line-height: 1.5;
+}
+
+.modal-resultado .btn-padrao {
+  padding: 0.8rem 2.5rem;
+  border-radius: 0.8rem;
+  font-size: 1rem;
+}
+
+@keyframes modal-entrada {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .modal-resultado[open] {
+    animation: none;
+  }
+
+  .clover-pulo {
+    animation-name: pulo-reduzido;
+    animation-duration: 0.3s;
+  }
+
+  @keyframes pulo-reduzido {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-8px);
+    }
+  }
 }
 
 /* Media Queries para Responsividade ----------------------- */

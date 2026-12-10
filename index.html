@@ -91,11 +91,12 @@
               type="number"
               min="1"
               placeholder="Digite seu palpite"
+              disabled
             />
             <p class="historico-tentativas">
               <strong>Histórico de tentativas:</strong> <span id="tentativas"></span>
             </p>
-            <button id="btn-chutar" class="btn-chutar">Chutar!!!</button>
+            <button id="btn-chutar" class="btn-chutar" disabled>Chutar!!!</button>
           </div>
         </div>
       </div>
@@ -123,13 +124,30 @@
 
         <div class="reset">
           <p id="texto-reset">Deseja resetar o jogo?</p>
-          <button class="btn-reset" title="Reiniciar Jogo">Sim 😣</button>
+          <button class="btn-reset" title="Reiniciar Jogo" disabled>Sim 😣</button>
         </div>
       </div>
     </div>
     <!-- Container do personagem com as mensagens -->
     <!-- Lado do jogo -->
 
-    <script src="./js/script.js"></script>
+    <dialog
+      id="modal-resultado"
+      class="modal-resultado"
+      aria-labelledby="modal-resultado-titulo"
+      aria-describedby="modal-resultado-mensagem"
+    >
+      <h2 id="modal-resultado-titulo"></h2>
+      <p id="modal-resultado-mensagem"></p>
+      <button id="btn-modal-ok" class="btn-padrao" type="button" autofocus>
+        OK
+      </button>
+    </dialog>
+
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"
+    ></script>
+    <script defer src="./js/script.js"></script>
   </body>
 </html>
