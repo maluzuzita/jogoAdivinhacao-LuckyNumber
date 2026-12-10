@@ -5,9 +5,13 @@ const btnChutar = document.querySelector('#btn-chutar');
 const btnFacil = document.querySelector('#btn-facil');
 const btnMedio = document.querySelector('#btn-medio');
 const btnDificil = document.querySelector('#btn-dificil');
+const btnAbrirTutorial = document.querySelector('#btn-abrir-tutorial');
+const btnFecharTutorial = document.querySelector('#btn-fechar-tutorial');
 const btnReset = document.querySelector('.btn-reset');
 const btnIniciar = document.querySelector('#btn-iniciar');
 const btnDificuldades = document.querySelectorAll('.botao-dificuldade button');
+const tutorialDialog = document.querySelector('#tutorial-modal');
+const mobileLayout = window.matchMedia('(max-width: 768px)');
 const cloverImg = document.querySelector('#clover-img');
 const mensagemClover = document.querySelector('#mensagem-clover');
 const tentativasSpan = document.querySelector('#tentativas');
@@ -265,6 +269,18 @@ async function animarDificuldades() {
   btnIniciar.disabled = jogoAtivo;
 }
 
+function sincronizarTutorial() {
+  if (mobileLayout.matches) {
+    if (tutorialDialog.open && !tutorialDialog.matches(':modal')) {
+      tutorialDialog.close();
+    }
+    return;
+  }
+
+  if (tutorialDialog.matches(':modal')) tutorialDialog.close();
+  if (!tutorialDialog.open) tutorialDialog.show();
+}
+
 // FUNÇÕES PRINCIPAIS DO JOGO --------------------
 // Define a dificuldade e inicia o jogo
 function definirDificuldade(max) {
@@ -415,9 +431,20 @@ btnDificil.addEventListener('click', () => {
 btnChutar.addEventListener('click', verificarChute);
 btnReset.addEventListener('click', resetarJogo);
 btnIniciar.addEventListener('click', () => {
+  if (tutorialDialog.matches(':modal')) tutorialDialog.close();
   animarDificuldades();
   if (maxNumero === 0) iniciarJogo();
 });
+btnAbrirTutorial.addEventListener('click', () => {
+  if (mobileLayout.matches && !tutorialDialog.open) {
+    tutorialDialog.showModal();
+  }
+});
+btnFecharTutorial.addEventListener('click', () => tutorialDialog.close());
+tutorialDialog.addEventListener('close', () => {
+  if (mobileLayout.matches) btnAbrirTutorial.focus();
+});
+mobileLayout.addEventListener('change', sincronizarTutorial);
 btnModalOk.addEventListener('click', () => modalResultado.close());
 modalResultado.addEventListener('cancel', (evento) => evento.preventDefault());
 modalResultado.addEventListener('close', () => {
@@ -439,3 +466,5 @@ window.addEventListener('load', () => {
   atualizarPontuacao();
   mensagemClover.textContent = 'Quer jogar com Clover? Escolha um modo de dificuldade para Clover e você se divertirem 🤗';
 });
+
+sincronizarTutorial();

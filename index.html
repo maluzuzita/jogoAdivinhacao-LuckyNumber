@@ -21,12 +21,38 @@
   </head>
 
   <body>
+    <header class="mobile-header">
+      <img class="mobile-logo" src="./img/tituloGame.png" alt="Lucky Number" />
+      <button
+        id="btn-abrir-tutorial"
+        class="btn-ajuda"
+        type="button"
+        aria-label="Como jogar?"
+        aria-haspopup="dialog"
+      >
+        ?
+      </button>
+    </header>
+
     <div class="container-divisao">
       <!-- Divisão de tela -->
-      <aside class="sidebar">
+      <dialog
+        id="tutorial-modal"
+        class="sidebar"
+        open
+        aria-labelledby="tutorial-titulo"
+      >
         <!-- Sidebar com tutorial do jogo -->
+        <button
+          id="btn-fechar-tutorial"
+          class="tutorial-close"
+          type="button"
+          aria-label="Fechar instruções"
+        >
+          ×
+        </button>
         <h1><img class="tituloGame" src="./img/tituloGame.png" alt="" /></h1>
-        <h2 class="sidebar-titulo">Como jogar:</h2>
+        <h2 id="tutorial-titulo" class="sidebar-titulo">Como jogar:</h2>
         <p class="sidebar-texto">
           Um número secreto entre 1 e 100 foi escolhido só para você!
         </p>
@@ -48,13 +74,16 @@
         <button id="btn-iniciar" class="btn-padrao" title="Iniciar o jogo?">
           Eu consigo!
         </button>
-      </aside>
+      </dialog>
       <!-- Sidebar com tutorial do jogo -->
 
       <!-- Lado do jogo -->
-       <div class="CTA_jogo">
+      <div class="CTA_jogo">
         <h2 class="CTA_jogo-titulo">CLOVER ESTÁ TORCENDO POR VOCÊ!</h2>
-        <p class="CTA_jogo-subtitulo">Mas atenção... são apenas 5 chances ― não deixe o Clover desapontado :(</p>
+        <p class="CTA_jogo-subtitulo">
+          Mas atenção... são apenas 5 chances ― não deixe o Clover desapontado
+          :(
+        </p>
       </div>
       <div class="jogo-principal">
         <!-- Container do jogo principal -->
@@ -85,7 +114,7 @@
               </button>
             </div>
 
-            <h3 >Adivinhe o número...</h3>
+            <h3>Adivinhe o número...</h3>
             <input
               id="numero-input"
               type="number"
@@ -94,9 +123,12 @@
               disabled
             />
             <p class="historico-tentativas">
-              <strong>Histórico de tentativas:</strong> <span id="tentativas"></span>
+              <strong>Histórico de tentativas:</strong>
+              <span id="tentativas"></span>
             </p>
-            <button id="btn-chutar" class="btn-chutar" disabled>Chutar!!!</button>
+            <button id="btn-chutar" class="btn-chutar" disabled>
+              Chutar!!!
+            </button>
           </div>
         </div>
       </div>
@@ -124,7 +156,9 @@
 
         <div class="reset">
           <p id="texto-reset">Deseja resetar o jogo?</p>
-          <button class="btn-reset" title="Reiniciar Jogo" disabled>Sim 😣</button>
+          <button class="btn-reset" title="Reiniciar Jogo" disabled>
+            Sim 😣
+          </button>
         </div>
       </div>
     </div>
