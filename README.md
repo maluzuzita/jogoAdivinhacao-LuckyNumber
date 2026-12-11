@@ -58,7 +58,7 @@ A identidade visual foi projetada para transmitir leveza, curiosidade e recompen
 | **Controle de estado (RESET)** | Opção acessível para reiniciar a partida a qualquer momento sem precisar recarregar a página manualmente. |
 | **Feedback orientado à ação** | A cada erro, o sistema informa imediatamente se o número secreto é maior ou menor, transformando o erro em pista. |
 
-### Escolhas de usabilidade (UX)
+#### Escolhas de usabilidade (UX)
 * **Mascote Clover (Estados dinâmicos):** Atua como indicador visual de progresso e tensão, mudando sua expressão e falas conforme o jogador se aproxima ou se afasta do número secreto para contribuir com a gamificação.
 * **Animações de vitória e derrota:** A fim de jogo, com uma vitória ou não, Clover entrega um feedback e faz animações específicas; para derrotas, apenas reage com 2 pulos; para vitórias, Clover solta confetes e pula 3 vezes em reação.
 
