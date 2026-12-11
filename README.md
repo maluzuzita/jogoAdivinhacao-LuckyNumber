@@ -1,7 +1,7 @@
 ![Banner do Lucky Number](./asset/lucky-number-banner.png)
 
-# Lucky Number
-## Jogo interativo de adivinhação
+# **Lucky Number**
+## **Jogo interativo de adivinhação**
 
 > Um trabalho escolar transformado em uma experiência lúdica no navegador que transforma a clássica lógica de adivinhação numérica em um jogo narrativo, guiado pelas reações em tempo real do mascote **Clover**.
 
@@ -9,7 +9,7 @@
 
 ---
 
-### 01. Contexto e desafio
+### **01. Contexto e desafio**
 
 Como atividade no segundo termo do curso de DS no Senai, meu professor de Front End pediu para que a sala fizesse um jogo de adivinhação para entrega. Em vez de focar apenas na lógica pura (entradas e saídas frias no navegador), tentei fazer com que o **Lucky Number** fosse além do código funcional pedido enquanto aplicava conceitos de **UI/UX e gamificação**, tendo em mente a conexão com os jogadores.
 Seguindo os requisitos mínimos para concluir a atividade com nota máxima, tentei adicionar vida ao projeto e criar um mini universo para que tudo tivesse um motivo para existir no jogo.
@@ -20,35 +20,35 @@ Depois de ter entregado a atividade, revisitei o projeto. Melhorei a interface, 
 
 ---
 
-### 02. Demonstração da Interface: Antes de depois
+### 02. **Demonstração da Interface: Antes de depois**
 
-* INTERFACES ANTIGAS:
+* **INTERFACES ANTIGAS:**
 
-Tela para computadores: <br>
+**- Tela para computadores:** <br>
 ![Tela antiga para computadores](./asset/antiga-tela-pc.png)
 
-Tela para tablets: <br>
+**- Tela para tablets:** <br>
 ![Tela antiga para tablets](./asset/antiga-tela-tablet.png)
 
-Tela para mobile: <br>
+**- Tela para mobile:** <br>
 ![Tela antiga para mobile](./asset/antiga-tela-mobile.png)
 
-* INTERFACES ATUAIS:
+* **INTERFACES ATUAIS:**
 
-Tela para computadores: <br>
+**- Tela para computadores:** <br>
 ![Tela atual para computadores](./asset/tela-computador.png)
 
-Tela para tablets: <br>
+**- Tela para tablets:** <br>
 ![Tela atual para tablets](./asset/tela-tablet.png)
 
-Tela para mobile: <br>
+**- Tela para mobile:** <br>
 ![Tela atual para mobile](./asset/tela-mobile.png)
 
 ---
 
-### 03. Direção de arte e decisões de UX
+### 03. **Direção de arte e decisões de UX**
 
-#### Sistema visual e atmosfera
+#### **Sistema visual e atmosfera**
 A identidade visual foi projetada para transmitir leveza, curiosidade e recompensa imediata, fugindo de interfaces escuras ou genéricas. A grande maioria das funcionalidades adicionadas vieram dos requerimentos exigidos na atividade da sala, como:
 
 | Elemento | Papel na Interface |
@@ -62,22 +62,22 @@ A identidade visual foi projetada para transmitir leveza, curiosidade e recompen
 * **Mascote Clover (Estados dinâmicos):** Atua como indicador visual de progresso e tensão, mudando sua expressão e falas conforme o jogador se aproxima ou se afasta do número secreto para contribuir com a gamificação.
 * **Animações de vitória e derrota:** A fim de jogo, com uma vitória ou não, Clover entrega um feedback e faz animações específicas; para derrotas, apenas reage com 2 pulos; para vitórias, Clover solta confetes e pula 3 vezes em reação.
 
-Animação de vitória: <br>
+**- Animação de vitória:** <br>
 ![Gif exibindo a animação de vitória](./asset/animacao-vitoria.gif)
 
-Animação de derrota: <br>
+**- Animação de derrota:** <br>
 ![Gif exibindo a animação de derrota](./asset/animacao-perda.gif)
 
 * **Animações extras:** Além das animações do Clover, a sobreposição do mouse sobre diferentes elementos no jogo realizam microinterações que dão a sensação de um site mais vivo. Alguns exemplos disso são os hovers em botões e a interação do jogador com os botões de dificuldade/tutorial.
 
-Animação do botão de tutorial: <br>
+**- Animação do botão de tutorial:** <br>
 ![Gif exibindo a animação dos botões de dificuldade](./asset/animacao-dificuldade.gif)
 
 * **Responsividade:** Não foi exatamente requerido que o jogo fosse responsivo, mas tentei utilizar @media, clamp() e outras medidas responsivas para treinar a minha capacidade de adaptação à diferentes tipos de tela.
 
 ---
 
-### 04. Arquitetura Front End
+### 04. **Arquitetura Front End**
 
 Esse projeto surgiu com foco em treinar o domínio em JavaScript puro para trabalhar a manipulação DOM, controle de estados do jogo, responsividade e HTML semântico:
 
@@ -99,7 +99,7 @@ Esse projeto surgiu com foco em treinar o domínio em JavaScript puro para traba
 
 ---
 
-### 05. Rodando o projeto localmente
+### 05. **Rodando o projeto localmente**
 
 ```bash
 # 1. Clone este repositório
