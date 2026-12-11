@@ -1,4 +1,4 @@
-![Banner do Lucky Number](./Asset/lucky-number-banner.png)
+![Banner do Lucky Number](./asset/lucky-number-banner.png)
 
 # Lucky Number
 ## Jogo interativo de adivinhação
@@ -25,24 +25,24 @@ Depois de ter entregado a atividade, revisitei o projeto. Melhorei a interface, 
 * INTERFACES ANTIGAS:
 
 Tela para computadores:
-![Tela antiga para computadores](./Asset/antiga-tela-pc.png)
+![Tela antiga para computadores](./asset/antiga-tela-pc.png)
 
 Tela para tablets:
-![Tela antiga para tablets](./Asset/antiga-tela-tablet.png)
+![Tela antiga para tablets](./asset/antiga-tela-tablet.png)
 
 Tela para mobile:
-![Tela antiga para mobile](./Asset/antiga-tela-mobile.png)
+![Tela antiga para mobile](./asset/antiga-tela-mobile.png)
 
 * INTERFACES ATUAIS:
 
 Tela para computadores:
-![Tela atual para computadores](./Asset/tela-computador.png)
+![Tela atual para computadores](./asset/tela-computador.png)
 
 Tela para tablets:
-![Tela atual para tablets](./Asset/tela-tablet.png)
+![Tela atual para tablets](./asset/tela-tablet.png)
 
 Tela para mobile:
-![Tela atual para mobile](./Asset/tela-mobile.png)
+![Tela atual para mobile](./asset/tela-mobile.png)
 
 ---
 
@@ -63,15 +63,15 @@ A identidade visual foi projetada para transmitir leveza, curiosidade e recompen
 * **Animações de vitória e derrota:** A fim de jogo, com uma vitória ou não, Clover entrega um feedback e faz animações específicas; para derrotas, apenas reage com 2 pulos; para vitórias, Clover solta confetes e pula 3 vezes em reação.
 
 Animação de vitória:
-![Gif exibindo a animação de vitória](./Asset/animacao-vitoria.gif)
+![Gif exibindo a animação de vitória](./asset/animacao-vitoria.gif)
 
 Animação de derrota:
-![Gif exibindo a animação de derrota](./Asset/animacao-perda.gif)
+![Gif exibindo a animação de derrota](./asset/animacao-perda.gif)
 
 * **Animações extras:** Além das animações do Clover, a sobreposição do mouse sobre diferentes elementos no jogo realizam microinterações que dão a sensação de um site mais vivo. Alguns exemplos disso são os hovers em botões e a interação do jogador com os botões de dificuldade/tutorial.
 
 Animação do botão de tutorial:
-![Gif exibindo a animação dos botões de dificuldade](./Asset/animacao-dificuldade.gif)
+![Gif exibindo a animação dos botões de dificuldade](./asset/animacao-dificuldade.gif)
 
 * **Responsividade:** Não foi exatamente requerido que o jogo fosse responsivo, mas tentei utilizar @media, clamp() e outras medidas responsivas para treinar a minha capacidade de adaptação à diferentes tipos de tela.
 
